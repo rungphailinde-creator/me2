@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - นางสาวรุ่งไพลิน ดีพกลรัง</title>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* การตั้งค่าตัวแปรสีโทนฟ้าหลัก (Blue Theme Palette) */
+        :root {
+            --primary-blue: #0d6efd;
+            --royal-blue: #1d4ed8;
+            --dark-blue: #0a58ca;
+            --navy-blue: #052c65;
+            --light-blue: #e7f1ff;
+            --pastel-blue: #f4f8ff;
+            --accent-sky: #38bdf8;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        /* บังคับใช้ฟอนต์ Prompt ทั้งหน้าเว็บ */
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--pastel-blue);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            line-height: 1.7;
+        }
+
+        /* สไตล์แถบนำทาง (Navbar) */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--royal-blue) 100%);
+            box-shadow: 0 4px 15px rgba(29, 78, 216, 0.18);
+            padding: 0.85rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.15rem;
+            letter-spacing: 0.3px;
+            color: #ffffff !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.88) !important;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            border-radius: 0.5rem;
+            padding: 0.45rem 0.8rem !important;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+            background-color: rgba(255, 255, 255, 0.16);
+        }
+
+        /* การ์ดหลักและเอฟเฟกต์ Hover */
+        .resume-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(13, 110, 253, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(13, 110, 253, 0.12);
+        }
+
+        /* คอลัมน์ซ้ายมือ (Sidebar Profile) */
+        .sidebar-header-bg {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--navy-blue) 100%);
+            height: 115px;
+            border-top-left-radius: 1.25rem;
+            border-top-right-radius: 1.25rem;
+        }
+
+        .profile-img-wrapper {
+            margin-top: -68px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-avatar {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(10, 88, 202, 0.25);
+            background-color: var(--light-blue);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ไอคอนข้อมูลติดต่อ */
+        .contact-icon-box {
+            width: 36px;
+            height: 36px;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+        }
+
+        .contact-item:hover .contact-icon-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        /* หัวข้อแต่ละส่วน (Section Titles) */
+        .section-title {
+            color: var(--navy-blue);
+            font-weight: 600;
+            font-size: 1.22rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+            background-color: var(--light-blue);
+            padding: 0.45rem 0.6rem;
+            border-radius: 0.6rem;
+            font-size: 1.1rem;
+        }
+
+        /* สไตล์ Timeline สำหรับประสบการณ์ทำงานและการศึกษา */
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+            border-left: 2px solid #cfe2ff;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.75rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.28rem;
+            top: 0.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 3px #cfe2ff;
+        }
+
+        .badge-period {
+            background-color: var(--light-blue);
+            color: var(--dark-blue);
+            font-weight: 500;
+            padding: 0.35rem 0.85rem;
+            border-radius: 2rem;
+            font-size: 0.82rem;
+        }
+
+        /* แถบความคืบหน้าทักษะ (Skill Progress Bar) */
+        .progress {
+            height: 8px;
+            background-color: var(--light-blue);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-blue {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--accent-sky) 100%);
+            border-radius: 1rem;
+        }
+
+        /* ป้ายทักษะเสริม (Soft Skills & Tools Badges) */
+        .skill-badge {
+            background-color: var(--pastel-blue);
+            color: var(--dark-blue);
+            border: 1px solid #cfe2ff;
+            font-weight: 400;
+            padding: 0.4rem 0.85rem;
+            border-radius: 0.65rem;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        /* การ์ดผลงาน (Project Cards) */
+        .project-card {
+            background-color: var(--pastel-blue);
+            border: 1px solid #dbeafe;
+            border-radius: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        .project-card:hover {
+            background-color: #ffffff;
+            border-color: var(--primary-blue);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ปุ่มบน Navbar */
+        .btn-nav-action {
+            font-weight: 500;
+            border-radius: 0.65rem;
+            padding: 0.42rem 0.9rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        /* สไตล์เมื่อเปิดโหมดแก้ไข (Edit Mode) */
+        body.edit-mode-active [contenteditable="true"] {
+            outline: 2px dashed #38bdf8;
+            background-color: #f0f9ff;
+            border-radius: 0.35rem;
+            padding: 2px 6px;
+            transition: all 0.2s ease;
+        }
+
+        body.edit-mode-active [contenteditable="true"]:focus {
+            outline: 2px solid #0d6efd;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+        }
+
+        /* แถบแจ้งเตือนโหมดแก้ไข */
+        .edit-banner {
+            display: none;
+            background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        body.edit-mode-active .edit-banner {
+            display: block;
+        }
+
+        /* การจัดรูปแบบสำหรับการสั่งพิมพ์ (Print / Save as PDF A4) */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                font-size: 10.5pt;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .navbar-custom, .edit-banner, .no-print {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .resume-card {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+                margin-bottom: 12px !important;
+            }
+            .col-lg-4 {
+                width: 35% !important;
+                float: left !important;
+            }
+            .col-lg-8 {
+                width: 65% !important;
+                float: right !important;
+            }
+            .hover-lift:hover, .project-card:hover {
+                transform: none !important;
+                box-shadow: none !important;
+            }
+            [contenteditable="true"] {
+                outline: none !important;
+                background-color: transparent !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบนำทางด้านบน (Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top no-print">
+        <div class="container">
+            <!-- ชื่อเต็มเจ้าของเรซูเม่ทางด้านซ้าย -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-person-badge-fill fs-4 text-info"></i>
+                <span id="navBrandName">นางสาวรุ่งไพลิน ดีพกลรัง</span>
+            </a>
+
+            <!-- ปุ่ม Hamburger สำหรับหน้าจอมือถือ -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#resumeNavbar" aria-controls="resumeNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- เมนูนำทางไปยังส่วนต่างๆ -->
+            <div class="collapse navbar-collapse" id="resumeNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sidebar-profile">ข้อมูลส่วนตัว</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">ประสบการณ์</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">การศึกษา</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">ผลงาน</a>
+                    </li>
+                    
+                    <!-- ปุ่มสลับโหมดแก้ไขข้อความ (Edit Mode) -->
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button id="toggleEditBtn" onclick="toggleEditMode()" class="btn btn-outline-light btn-nav-action w-100 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-pencil-square"></i>
+                            <span id="editBtnText">แก้ไขข้อมูล</span>
+                        </button>
+                    </li>
+
+                    <!-- ปุ่มพิมพ์ / บันทึก PDF -->
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <button onclick="prepareAndPrint()" class="btn btn-light text-primary btn-nav-action w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm">
+                            <i class="bi bi-printer-fill"></i>
+                            <span>พิมพ์ / บันทึก PDF</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- แถบแจ้งเตือนเมื่อเปิดโหมดแก้ไขข้อมูล -->
+    <div class="edit-banner py-2 text-center shadow-sm no-print">
+        <div class="container d-flex flex-wrap justify-content-center align-items-center gap-3">
+            <span><i class="bi bi-info-circle-fill me-1"></i> <strong>โหมดแก้ไขเปิดอยู่:</strong> คลิกที่ข้อความใดๆ บนหน้าเว็บเพื่อแก้ไขได้ทันที</span>
+            <button onclick="resetDefaultData()" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>คืนค่าเริ่มต้น
+            </button>
+        </div>
+    </div>
+
+    <!-- พื้นที่เนื้อหาหลัก (Main Content - 2 Columns Layout) -->
+    <main class="container py-4 py-lg-5" id="resumeContent">
+        <div class="row g-4">
+            
+            <!-- ========================================== -->
+            <!-- คอลัมน์ซ้ายมือ: ข้อมูลส่วนตัว (Left Sidebar) -->
+            <!-- ========================================== -->
+            <aside class="col-lg-4" id="sidebar-profile">
+                <div class="resume-card overflow-hidden mb-4">
+                    <!-- พื้นหลังไล่เฉดสีฟ้าด้านบนการ์ด -->
+                    <div class="sidebar-header-bg"></div>
+                    
+                    <!-- ส่วนรูปโปรไฟล์ (Inline SVG Avatar) และชื่อ -->
+                    <div class="card-body text-center px-4 pb-4 pt-0">
+                        <div class="profile-img-wrapper mb-3">
+                            <div class="profile-avatar mx-auto">
+                                <!-- Inline SVG Avatar สวยงาม โหลดทันที 100% -->
+                                <svg viewBox="0 0 200 200" width="136" height="136" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#dbeafe"/>
+                                            <stop offset="100%" stop-color="#93c5fd"/>
+                                        </linearGradient>
+                                        <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#1d4ed8"/>
+                                            <stop offset="100%" stop-color="#052c65"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="100" cy="100" r="100" fill="url(#bgGrad)"/>
+                                    <!-- ทรงผมด้านหลัง -->
+                                    <path d="M55 85 C55 40, 145 40, 145 85 C150 120, 145 145, 135 155 L65 155 C55 145, 50 120, 55 85 Z" fill="#1e293b"/>
+                                    <!-- ลำคอ -->
+                                    <rect x="88" y="112" width="24" height="26" rx="10" fill="#fde6d8"/>
+                                    <!-- ชุดสูททำงานสีน้ำเงิน -->
+                                    <path d="M36 195 C42 152, 68 136, 100 136 C132 136, 158 152, 164 195 Z" fill="url(#suitGrad)"/>
+                                    <!-- เสื้อเชิ้ตด้านใน -->
+                                    <path d="M84 136 L100 165 L116 136 Z" fill="#ffffff"/>
+                                    <!-- ใบหน้า -->
+                                    <ellipse cx="100" cy="88" rx="31" ry="36" fill="#ffedd5"/>
+                                    <!-- ผมหน้าม้าปัดข้าง -->
+                                    <path d="M68 82 C68 48, 132 48, 132 82 C122 65, 95 62, 68 82 Z" fill="#1e293b"/>
+                                    <!-- ดวงตา -->
+                                    <circle cx="88" cy="88" r="3.2" fill="#0f172a"/>
+                                    <circle cx="112" cy="88" r="3.2" fill="#0f172a"/>
+                                    <!-- แก้มอมชมพู -->
+                                    <ellipse cx="81" cy="96" rx="5" ry="2.8" fill="#fda4af" opacity="0.6"/>
+                                    <ellipse cx="119" cy="96" rx="5" ry="2.8" fill="#fda4af" opacity="0.6"/>
+                                    <!-- รอยยิ้ม -->
+                                    <path d="M92 103 Q100 110 108 103" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h1 id="profileFullName" class="h4 fw-bold mb-1 editable-field" style="color: var(--navy-blue);">นางสาวรุ่งไพลิน ดีพกลรัง</h1>
+                        <p class="text-primary fw-medium mb-2 editable-field">Digital Marketing & Project Coordinator</p>
+                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 fw-normal editable-field">
+                            <i class="bi bi-check-circle-fill me-1"></i> พร้อมเริ่มงานทันที
+                        </span>
+                    </div>
+
+                    <hr class="mx-4 my-0 text-primary opacity-25">
+
+                    <!-- ข้อมูลการติดต่อ (Contact Information) -->
+                    <div class="card-body p-4">
+                        <h2 class="h6 fw-semibold text-uppercase text-primary mb-3">
+                            <i class="bi bi-person-lines-fill me-2"></i>ข้อมูลการติดต่อ
+                        </h2>
+                        
+                        <div class="d-flex flex-column gap-3">
+                            <div class="d-flex align-items-center gap-3 contact-item">
+                                <div class="contact-icon-box">
+                                    <i class="bi bi-telephone-fill"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">เบอร์โทรศัพท์</small>
+                                    <span class="fw-medium editable-field">089-123-4567</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 contact-item">
+                                <div class="contact-icon-box">
+                                    <i class="bi bi-envelope-fill"></i>
+                                </div>
+                                <div class="text-break">
+                                    <small class="text-muted d-block">อีเมล</small>
+                                    <span class="fw-medium editable-field">rungpailin.d@email.com</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 contact-item">
+                                <div class="contact-icon-box">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">ที่อยู่</small>
+                                    <span class="fw-medium editable-field">อ.เมือง จ.นครราชสีมา 30000</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 contact-item">
+                                <div class="contact-icon-box">
+                                    <i class="bi bi-linkedin"></i>
+                                </div>
+                                <div class="text-break">
+                                    <small class="text-muted d-block">LinkedIn / Portfolio</small>
+                                    <span class="fw-medium text-primary editable-field">linkedin.com/in/rungpailin-d</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การ์ดทักษะความสามารถ (Skills) -->
+                <div id="skills" class="resume-card p-4 mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                        <span>ทักษะความสามารถ</span>
+                    </h2>
+
+                    <!-- Progress Bars -->
+                    <div class="mb-4">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium small editable-field">การวางแผนการตลาดดิจิทัล</span>
+                                <span class="text-primary fw-semibold small editable-field">92%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-blue" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium small editable-field">การบริหารโครงการ (Project Mgmt)</span>
+                                <span class="text-primary fw-semibold small editable-field">88%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-blue" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium small editable-field">การวิเคราะห์ข้อมูล (Data Analytics)</span>
+                                <span class="text-primary fw-semibold small editable-field">85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-blue" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-medium small editable-field">UX/UI & Content Design</span>
+                                <span class="text-primary fw-semibold small editable-field">80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-blue" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Badges -->
+                    <h3 class="h6 fw-semibold text-muted mb-2">เครื่องมือและทักษะเสริม (Soft & Hard Skills)</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="skill-badge editable-field">Google Analytics</span>
+                        <span class="skill-badge editable-field">Meta Ads</span>
+                        <span class="skill-badge editable-field">SEO / SEM</span>
+                        <span class="skill-badge editable-field">Canva & Figma</span>
+                        <span class="skill-badge editable-field">Microsoft Office 365</span>
+                        <span class="skill-badge editable-field">การสื่อสารและประสานงาน</span>
+                        <span class="skill-badge editable-field">การทำงานเป็นทีม</span>
+                    </div>
+                </div>
+
+                <!-- การ์ดทักษะด้านภาษา (Languages) -->
+                <div class="resume-card p-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-translate"></i>
+                        <span>ทักษะด้านภาษา</span>
+                    </h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-medium editable-field">ภาษาไทย</span>
+                            <span class="badge bg-primary rounded-pill fw-normal editable-field">เจ้าของภาษา (Native)</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center">
+                            <span class="fw-medium editable-field">ภาษาอังกฤษ</span>
+                            <span class="badge bg-info text-dark rounded-pill fw-normal editable-field">ดีมาก (TOEIC 780)</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- ========================================== -->
+            <!-- คอลัมน์ขวามือ: เนื้อหาหลัก (Right Main Content) -->
+            <!-- ========================================== -->
+            <section class="col-lg-8">
+                
+                <!-- 1. เกี่ยวกับฉัน (About Me) -->
+                <div id="about" class="resume-card hover-lift p-4 p-md-5 mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-person-fill"></i>
+                        <span>เกี่ยวกับฉัน (About Me)</span>
+                    </h2>
+                    <p class="text-secondary mb-0 editable-field" style="text-align: justify;">
+                        นักการตลาดดิจิทัลและผู้ประสานงานโครงการที่มีความมุ่งมั่นและใส่ใจในรายละเอียด มีประสบการณ์มากกว่า 3 ปีในการวางแผนกลยุทธ์สื่อออนไลน์ การบริหารแคมเปญโฆษณา และการประสานงานร่วมกับทีมข้ามสายงาน (Cross-functional Teams) เพื่อส่งมอบโครงการให้สำเร็จตามเป้าหมายและตรงเวลา มีทักษะการวิเคราะห์ข้อมูลเพื่อนำมาพัฒนาประสิทธิภาพการทำงาน พร้อมเรียนรู้เทคโนโลยีใหม่ๆ เพื่อสร้างการเติบโตอย่างยั่งยืนให้กับองค์กร
+                    </p>
+                </div>
+
+                <!-- 2. ประสบการณ์การทำงาน (Work Experience) -->
+                <div id="experience" class="resume-card hover-lift p-4 p-md-5 mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <span>ประสบการณ์การทำงาน (Work Experience)</span>
+                    </h2>
+
+                    <div class="timeline mt-4">
+                        <!-- ประสบการณ์ที่ 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-0 editable-field" style="color: var(--navy-blue);">Digital Marketing & Project Coordinator</h3>
+                                    <p class="text-primary fw-medium mb-0 editable-field">บริษัท บลูสกาย ดิจิทัล โซลูชั่น จำกัด</p>
+                                </div>
+                                <span class="badge-period editable-field">
+                                    <i class="bi bi-calendar3 me-1"></i> ม.ค. 2567 – ปัจจุบัน
+                                </span>
+                            </div>
+                            <ul class="text-secondary ps-3 mb-0">
+                                <li class="mb-1 editable-field">วางแผนและบริหารจัดการแคมเปญการตลาดออนไลน์บนแพลตฟอร์ม Facebook, Instagram และ Google Ads เพิ่มยอดการเข้าถึงกลุ่มเป้าหมายได้ถึง 45%</li>
+                                <li class="mb-1 editable-field">ประสานงานระหว่างทีมออกแบบ กราฟิก และลูกค้า เพื่อควบคุมไทม์ไลน์การส่งมอบงานให้ตรงตามกำหนด 100%</li>
+                                <li class="editable-field">จัดทำรายงานวิเคราะห์ผลลัพธ์รายเดือน (Monthly Performance Report) เพื่อปรับปรุงกลยุทธ์และลดต้นทุนโฆษณาลง 18%</li>
+                            </ul>
+                        </div>
+
+                        <!-- ประสบการณ์ที่ 2 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-0 editable-field" style="color: var(--navy-blue);">Marketing & Content Executive</h3>
+                                    <p class="text-primary fw-medium mb-0 editable-field">บริษัท ครีเอทีฟ มายด์ มีเดีย จำกัด</p>
+                                </div>
+                                <span class="badge-period editable-field">
+                                    <i class="bi bi-calendar3 me-1"></i> มิ.ย. 2565 – ธ.ค. 2566
+                                </span>
+                            </div>
+                            <ul class="text-secondary ps-3 mb-0">
+                                <li class="mb-1 editable-field">คิดค้นคอนเทนต์และดูแลภาพลักษณ์แบรนด์ผ่านช่องทาง Social Media สร้างการมีส่วนร่วม (Engagement) เติบโตขึ้นกว่า 60% ภายใน 6 เดือน</li>
+                                <li class="mb-1 editable-field">ดูแลการจัดกิจกรรมส่งเสริมการขายทั้งรูปแบบออนไลน์และออฟไลน์ รวมถึงติดต่อประสานงานกับ Influencer และพาร์ทเนอร์</li>
+                                <li class="editable-field">ปรับปรุงเนื้อหาเว็บไซต์ตามหลัก SEO ทำให้คำค้นหาหลักของบริษัทติดหน้าแรกของ Google</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ประวัติการศึกษา (Education) -->
+                <div id="education" class="resume-card hover-lift p-4 p-md-5 mb-4">
+                    <h2 class="section-title">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span>ประวัติการศึกษา (Education)</span>
+                    </h2>
+
+                    <div class="timeline mt-4">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+                                <div>
+                                    <h3 class="h5 fw-bold mb-0 editable-field" style="color: var(--navy-blue);">บริหารธุรกิจบัณฑิต (สาขาการตลาดดิจิทัล)</h3>
+                                    <p class="text-primary fw-medium mb-1 editable-field">มหาวิทยาลัยเทคโนโลยีสุรนารี</p>
+                                </div>
+                                <span class="badge-period editable-field">
+                                    <i class="bi bi-calendar-check me-1"></i> 2561 – 2565
+                                </span>
+                            </div>
+                            <p class="text-secondary mb-0 editable-field">
+                                <span class="badge bg-primary bg-opacity-10 text-primary fw-medium me-2">เกียรตินิยมอันดับ 2</span>
+                                เกรดเฉลี่ยสะสม (GPAX): <strong>3.58</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ผลงานและโครงการสำคัญ (Projects & Achievements) -->
+                <div id="projects" class="resume-card hover-lift p-4 p-md-5">
+                    <h2 class="section-title">
+                        <i class="bi bi-trophy-fill"></i>
+                        <span>ผลงานและโครงการสำคัญ (Projects & Achievements)</span>
+                    </h2>
+
+                    <div class="row g-3 mt-1">
+                        <!-- ผลงานที่ 1 -->
+                        <div class="col-md-6">
+                            <div class="project-card p-4 h-100">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge bg-primary rounded-3 p-2">
+                                        <i class="bi bi-graph-up-arrow fs-6"></i>
+                                    </span>
+                                    <h3 class="h6 fw-bold mb-0 editable-field" style="color: var(--navy-blue);">แคมเปญ Blue Wave Launch</h3>
+                                </div>
+                                <p class="small text-secondary mb-3 editable-field">
+                                    บริหารโครงการเปิดตัวผลิตภัณฑ์ใหม่ผ่านสื่อดิจิทัลแบบครบวงจร สร้างยอดขายทะลุเป้าหมาย 135% ภายในเดือนแรกของการเปิดตัว
+                                </p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge bg-white text-primary border border-primary-subtle fw-normal editable-field">Campaign Mgmt</span>
+                                    <span class="badge bg-white text-primary border border-primary-subtle fw-normal editable-field">Meta & Google Ads</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ผลงานที่ 2 -->
+                        <div class="col-md-6">
+                            <div class="project-card p-4 h-100">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge bg-primary rounded-3 p-2">
+                                        <i class="bi bi-award-fill fs-6"></i>
+                                    </span>
+                                    <h3 class="h6 fw-bold mb-0 editable-field" style="color: var(--navy-blue);">รางวัลชนะเลิศแผนการตลาดดิจิทัล</h3>
+                                </div>
+                                <p class="small text-secondary mb-3 editable-field">
+                                    ได้รับรางวัลชนะเลิศอันดับ 1 ในการแข่งขันนำเสนอแผนกลยุทธ์การตลาดดิจิทัลระดับภูมิภาค ประจำปี 2564
+                                </p>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge bg-white text-primary border border-primary-subtle fw-normal editable-field">Strategy</span>
+                                    <span class="badge bg-white text-primary border border-primary-subtle fw-normal editable-field">Presentation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ส่วนท้ายเว็บ (Footer) -->
+    <footer class="text-center py-4 text-muted small no-print">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 นางสาวรุ่งไพลิน ดีพกลรัง — จัดทำด้วย HTML5 & Bootstrap 5</p>
+        </div>
+    </footer>
+
+    <!-- Toast แจ้งเตือนเมื่อบันทึกข้อมูลเสร็จสิ้น -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3 no-print">
+        <div id="saveToast" class="toast align-items-center text-bg-primary border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span id="toastMessage">บันทึกการแก้ไขเรียบร้อยแล้ว!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let isEditMode = false;
+        const STORAGE_KEY = 'rungpailin_resume_data_v1';
+        let initialHTMLSnapshot = '';
+
+        // โหลดข้อมูลเริ่มต้นและตรวจสอบข้อมูลที่เคยบันทึกไว้ใน LocalStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            const resumeContainer = document.getElementById('resumeContent');
+            initialHTMLSnapshot = resumeContainer.innerHTML;
+
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    resumeContainer.innerHTML = savedData;
+                    syncNavbarName();
+                }
+            } catch (e) {
+                console.warn('ไม่สามารถเข้าถึง LocalStorage ได้:', e);
+            }
+
+            // ซิงค์ชื่อที่แก้ไขในหน้าเว็บให้ไปอัปเดตบน Navbar Brand ด้วย
+            document.addEventListener('input', (e) => {
+                if (e.target && e.target.id === 'profileFullName') {
+                    syncNavbarName();
+                }
+            });
+        });
+
+        // ฟังก์ชันอัปเดตชื่อบน Navbar ให้ตรงกับชื่อในโปรไฟล์
+        function syncNavbarName() {
+            const profileNameEl = document.getElementById('profileFullName');
+            const navBrandEl = document.getElementById('navBrandName');
+            if (profileNameEl && navBrandEl) {
+                navBrandEl.textContent = profileNameEl.textContent.trim();
+            }
+        }
+
+        // ฟังก์ชันสลับโหมดแก้ไขข้อมูล (Edit Mode)
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const btn = document.getElementById('toggleEditBtn');
+            const btnText = document.getElementById('editBtnText');
+            const editableElements = document.querySelectorAll('.editable-field');
+
+            if (isEditMode) {
+                body.classList.add('edit-mode-active');
+                btn.classList.remove('btn-outline-light');
+                btn.classList.add('btn-warning', 'text-dark');
+                btnText.textContent = 'บันทึกข้อมูล';
+                btn.querySelector('i').className = 'bi bi-check2-circle';
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+            } else {
+                body.classList.remove('edit-mode-active');
+                btn.classList.remove('btn-warning', 'text-dark');
+                btn.classList.add('btn-outline-light');
+                btnText.textContent = 'แก้ไขข้อมูล';
+                btn.querySelector('i').className = 'bi bi-pencil-square';
+
+                editableElements.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                });
+
+                // บันทึกข้อมูลลง LocalStorage
+                saveToStorage();
+                showToast('บันทึกข้อมูลเรียบร้อยแล้ว พร้อมสำหรับพิมพ์หรือส่งออก PDF');
+            }
+        }
+
+        // บันทึกเนื้อหาลง LocalStorage
+        function saveToStorage() {
+            try {
+                const resumeContainer = document.getElementById('resumeContent');
+                localStorage.setItem(STORAGE_KEY, resumeContainer.innerHTML);
+            } catch (e) {
+                console.warn('ไม่สามารถบันทึกข้อมูลลง LocalStorage ได้:', e);
+            }
+        }
+
+        // คืนค่าข้อมูลเริ่มต้น
+        function resetDefaultData() {
+            const resumeContainer = document.getElementById('resumeContent');
+            resumeContainer.innerHTML = initialHTMLSnapshot;
+            syncNavbarName();
+
+            if (isEditMode) {
+                document.querySelectorAll('.editable-field').forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+            }
+
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+
+            showToast('คืนค่าข้อมูลเริ่มต้นเรียบร้อยแล้ว');
+        }
+
+        // เตรียมความพร้อมก่อนสั่งพิมพ์ (ปิดกรอบแก้ไขอัตโนมัติถ้าเปิดอยู่)
+        function prepareAndPrint() {
+            if (isEditMode) {
+                toggleEditMode();
+            }
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // แสดง Toast แจ้งเตือน
+        function showToast(message) {
+            const toastEl = document.getElementById('saveToast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3000 });
+            toast.show();
+        }
+
+        // ปิดเมนู Navbar อัตโนมัติบนหน้าจอมือถือเมื่อคลิกเลือกลิงก์
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.getElementById('resumeNavbar');
+                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
